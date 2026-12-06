@@ -1,0 +1,47 @@
+/* Aurorama site: the app's night palette by default, a light palette when the phone asks for it.
+   System fonts only: fast, readable, and no third-party font requests from a privacy page. */
+:root{
+  color-scheme:dark light;
+  --bg:#080d1c; --card:#121a33; --line:#26325a;
+  --ink:#e9eeff; --mute:#a3aed2; --link:#53f2b4; --accent:#b39cff;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f5f7fd; --card:#ffffff; --line:#d8def0;
+    --ink:#121a33; --mute:#4a5478; --link:#07714f; --accent:#5b45c2;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+main{max-width:720px;margin:0 auto;
+  padding:24px max(20px,env(safe-area-inset-right,0px)) 48px max(20px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding-bottom:16px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.top .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;text-decoration:none;margin-right:auto}
+.top .brand img{border-radius:9px}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{display:inline-block;padding:8px 12px;min-height:44px;line-height:28px;border-radius:10px;
+  color:var(--mute);text-decoration:none;font-weight:600}
+.top nav a:hover{color:var(--ink);background:var(--card)}
+.top nav a[aria-current="page"]{color:var(--ink);background:var(--card)}
+h1{font-size:clamp(1.8rem,5.5vw,2.4rem);line-height:1.15;letter-spacing:-.01em;margin:4px 0 14px;text-wrap:balance}
+h2{font-size:1.3rem;line-height:1.3;margin:36px 0 8px;text-wrap:balance}
+h3{font-size:1.08rem;line-height:1.35;margin:26px 0 4px}
+p,li{max-width:65ch}
+ul{padding-left:1.25em}
+li{margin:.45rem 0}
+li::marker{color:var(--accent)}
+a{color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+b,strong{font-weight:650}
+.lead{font-size:1.16rem;color:var(--ink)}
+.mute{color:var(--mute);font-size:.95rem}
+.hero-icon{border-radius:22px;display:block;margin:8px 0 4px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:.92rem}
+footer p{margin:.3rem 0}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important}}
