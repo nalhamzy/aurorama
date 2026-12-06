@@ -4,10 +4,10 @@
 <style>body{font:16px/1.55 system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;color:#1b2033}h1,h2{line-height:1.25}</style></head>
 <body>
 <h1>Aurorama privacy policy</h1>
-<p>Last updated: 4 December 2026. Aurorama is made by Ideal Intelligence ("we"). Contact: <a href="mailto:contact@idealailabs.com">contact@idealailabs.com</a>.</p>
+<p>Last updated: 6 December 2026. Aurorama is made by Ideal Intelligence ("we"). Contact: <a href="mailto:contact@idealailabs.com">contact@idealailabs.com</a>.</p>
 
 <h2>The short version</h2>
-<p>No ads. No account. No analytics or tracking SDKs. We do not sell data. Your position is rounded to about 11 km (0.1 degree) before it is used or sent anywhere.</p>
+<p>No ads. No account. No advertising identifiers and no tracking across apps. Anonymous crash reports and basic usage statistics help us fix bugs. We do not sell data. Your position is rounded to about 11 km (0.1 degree) before it is used or sent anywhere.</p>
 
 <h2>What stays on your phone</h2>
 <p>Your chosen spot, saved spots, settings, a cache of space-weather data, and your alert history are stored on your phone. If you use "Use my location", the phone's location is read once, rounded to about 11 km, and kept on the phone.</p>
@@ -15,7 +15,7 @@
 <h2>What goes to our server</h2>
 <ul>
 <li><b>Cloud cover.</b> To work out the verdict, the app asks our server for the cloud forecast at your rounded position. The server forwards that rounded position to MET Norway (api.met.no) and returns only the hourly cloud numbers. We do not log requests or positions.</li>
-<li><b>Alerts (only if you turn them on).</b> The app sends our alert server your push token (an identifier from Google's Firebase Cloud Messaging or Apple's push service), your rounded position, your light setting, your alert level, your quiet hours and your time zone name, so that it can send you a notice when your spot is worth going out. Turning alerts off, or removing the app, deletes this record (invalid tokens are deleted automatically). The server keeps the last few alerts it sent you so the app can show an alert history. This data is stored with Google Firebase (Firestore) on our behalf. It is not used for anything else and is never shared or sold.</li>
+<li><b>Alerts (only if you turn them on).</b> The app sends our alert server your push token (an identifier from Google's Firebase Cloud Messaging or Apple's push service), your rounded position, your light setting, your alert level, your quiet hours, your time zone name and the anonymous RevenueCat app user ID (so the server can check that you have Plus), so that it can send you a notice when your spot is worth going out. Turning alerts off, or removing the app, deletes this record (invalid tokens are deleted automatically). The server keeps the last few alerts it sent you so the app can show an alert history. This data is stored with Google Firebase (Firestore) on our behalf. It is not used for anything else and is never shared or sold.</li>
 </ul>
 
 <h2>Other services</h2>
@@ -23,6 +23,7 @@
 <li><b>NOAA Space Weather Prediction Center</b> (swpc.noaa.gov): the app downloads public space-weather data directly. Your phone's IP address is visible to NOAA as with any web request; no position is sent.</li>
 <li><b>RevenueCat and the app stores</b>: purchases of Aurorama Plus are handled by Apple or Google and processed through RevenueCat, which receives an anonymous app user ID and purchase status. We do not receive your payment details.</li>
 <li><b>Firebase Cloud Messaging</b>: delivers push notifications.</li>
+<li><b>Firebase Crashlytics and Google Analytics for Firebase</b>: when the app crashes it sends a crash report (the error, the app version, the phone model and system version) so we can fix it. The app also sends a few anonymous usage events, such as which verdict was shown, whether the Plus page was opened and whether a purchase finished. These carry an app instance ID that Firebase generates, never your position, name or any account. Advertising ID collection is switched off and the data is not used for advertising.</li>
 </ul>
 
 <h2>Children</h2>
